@@ -110,11 +110,11 @@ count-min: minify
 
 run:
     test -r "$GAME_ROOT/version.lua" || (echo "Missing version.lua; run 'just version' as the development user first."; exit 1)
-    "$PICO8_BIN" -windowed 1 -home "$PICO8_HOME" -root_path "$PICO8_CARTS" -run "$GAME_CART"
+    "$PICO8_BIN" -windowed 1 -screenshot_scale 1 -home "$PICO8_HOME" -root_path "$PICO8_CARTS" -run "$GAME_CART"
 
 run-min:
     test -r "$MINIFIED_CART" || (echo "Missing $MINIFIED_CART; run 'just minify' as the development user first."; exit 1)
-    "$PICO8_BIN" -windowed 1 -home "$PICO8_HOME" -root_path "$PICO8_CARTS" -run "$MINIFIED_CART"
+    "$PICO8_BIN" -windowed 1 -screenshot_scale 1 -home "$PICO8_HOME" -root_path "$PICO8_CARTS" -run "$MINIFIED_CART"
 
 release: version
     mkdir -p "$BUILD_DIR"
@@ -160,7 +160,7 @@ build/
 - `just lint` runs Shrinko8 lint.
 - `just build` prepares `version.lua` and the minified cart without launching PICO-8; run it as the development user.
 - `just count` reports the source cart size; `just count-min` minifies and reports the minified cart size.
-- `just run` launches the source cart in a window; `just run-min` launches the existing minified cart in a window. Neither generates files. Run `just build` as the development user when needed, then launch from the interactive macOS user's session; rebuild before `run-min` after source changes.
+- `just run` launches the source cart in a window; `just run-min` launches the existing minified cart in a window. Both use `-screenshot_scale 1`. Neither generates files. Run `just build` as the development user when needed, then launch from the interactive macOS user's session; rebuild before `run-min` after source changes.
 - `just release` exports the source cart as `build/{name}-{version}.p8.png`; `just release-min` minifies and exports `build/{name}-{version}-min.p8.png`. Run PICO-8 exports from an interactive macOS session and verify source exports by reopening them.
 - The `version` recipe writes `version.lua` only when its contents differ. After changing `VERSION`, regenerate it as the development user before launching the source cart.
 - `just sprites-edit` opens the Aseprite sheet; `just sprites-export` exports its first frame; `just sprites-encode` encodes the PNG; and `just sprites` runs export and encoding in order. Run Aseprite recipes from an interactive macOS session. Normal builds do not export sprites.
